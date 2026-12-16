@@ -102,12 +102,9 @@ if(HIP_PLATFORM MATCHES "amd")
       hipGetSymbolMissingFromCodeObject.cc
       # Will be enabled for NVIDIA after fix for SWDEV-551244
       hipMemPrefetchAsync_v2.cc
-      hipMemAdvise_v2.cc)
-  if(UNIX)
-    # Should be compiled for NVIDIA as well after EXSWHTEC-346 is addressed
-    # For windows build error occurs undefined symbol: hipPointerSetAttribute
-    set(TEST_SRC ${TEST_SRC} hipPointerSetAttribute.cc)
-  endif()
+      hipMemAdvise_v2.cc
+      # Enable for NVIDIA after EXSWHTEC-346 is addressed.
+      hipPointerSetAttribute.cc)
 endif()
 set(TEST_SRC ${TEST_SRC} hipGetSymbolSizeAddress.cc)
 
